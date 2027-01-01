@@ -1,0 +1,11 @@
+{
+  "admin": "127.0.0.1:8474",
+  "routes": [
+    {"name": "db", "listen": "127.0.0.1:15432", "upstream": "127.0.0.1:5432",
+     "faults": [
+       {"name": "slow", "type": "latency", "direction": "downstream", "probability": 0.5, "latency_ms": 200, "jitter_ms": 50},
+       {"name": "flaky", "type": "reset", "direction": "downstream", "probability": 0.1, "after_bytes": 4096}
+     ]},
+    {"name": "cache", "listen": "127.0.0.1:16379", "upstream": "127.0.0.1:6379"}
+  ]
+}

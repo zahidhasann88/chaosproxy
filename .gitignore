@@ -1,0 +1,5 @@
+/chaosproxy
+*.exe
+*.test
+*.out
+CLAUDE.md 
